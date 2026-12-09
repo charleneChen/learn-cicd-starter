@@ -20,7 +20,7 @@ func TestGetAPIKey(t *testing.T) {
 			wantAPIKey: "valid-key",
 		},
 		{
-			name: "missing authorization header",
+			name:    "missing authorization header",
 			headers: http.Header{},
 			wantErr: ErrNoAuthHeaderIncluded.Error(),
 		},
