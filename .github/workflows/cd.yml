@@ -8,6 +8,10 @@ jobs:
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
+    # ADD: lets the job request an OIDC token from GitHub
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - name: Check out code
@@ -20,3 +24,21 @@ jobs:
 
       - name: Build the application
         run: ./scripts/buildprod.sh
+
+      # ADD: authenticate to GCP
+      - id: auth
+        uses: "google-github-actions/auth@v2"
+        with:
+          workload_identity_provider: "projects/1025007554031/locations/global/workloadIdentityPools/github/providers/my-repo"
+          service_account: "cloud-run-deployer@notely-517301.iam.gserviceaccount.com"
+
+      # ADD: install the gcloud CLI
+      - name: Set up Cloud SDK
+        uses: "google-github-actions/setup-gcloud@v3"
+
+      # optional check that it worked
+      - name: Use gcloud CLI
+        run: "gcloud info"
+
+      - name: Build Docker image
+        run: gcloud builds submit --tag us-central1-docker.pkg.dev/notely-517301/notely:latest
