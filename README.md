@@ -1,4 +1,6 @@
-![a badge show the status of tests](https://github.com/charleneChen/learn-cicd-starter/actions/workflows/ci.yml/badge.svg)
+[![learn-cicd-starter CI](https://github.com/charleneChen/learn-cicd-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/charleneChen/learn-cicd-starter/actions/workflows/ci.yml/badge.svg)
+
+
 
 # learn-cicd-starter (Notely)
 
